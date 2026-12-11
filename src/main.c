@@ -56,9 +56,29 @@ int main(void)
                             changeSymbols();
                             printGrid(grid, generation);
                             break;
-                        case 2:
-                            printf("Pas encore disponible.\n");
+                        case 2: {
+                            int density = -1;
+
+                            while (density < 0 || density > 100) {
+                                density = askInt("Densité de cellules vivantes (0 à 100) : ");
+                                if (density < 0 || density > 100) {
+                                    printf("La densité doit être entre 0 et 100.\n");
+                                }
+                            }
+
+                            Cell **newGrid = createDensityGrid(density);
+
+                            if (newGrid == NULL) {
+                                fprintf(stderr, "Erreur : mémoire insuffisante.\n");
+                                break;
+                            }
+                            getSettings()->density = density;
+                            freeGrid(grid);
+                            grid = newGrid;
+                            generation = 0;
+                            printGrid(grid, generation);
                             break;
+                        }
                         case 3:
                             toggleToroidal();
                             break;

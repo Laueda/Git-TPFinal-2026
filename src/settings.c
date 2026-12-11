@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "settings.h"
 
 Settings *getSettings(void)
@@ -54,4 +55,21 @@ void toggleToroidal(void)
 
     settings->toroidal = !settings->toroidal;
     printf("Bords toriques %s.\n", settings->toroidal ? "activés" : "désactivés");
+}
+
+Cell **createDensityGrid(int density)
+{
+    Cell **grid = createEmptyGrid();
+
+    if (grid == NULL) {
+        return NULL;
+    }
+    for (int i = 0; i < GRID_SIZE; i++) {
+        for (int j = 0; j < GRID_SIZE; j++) {
+            if (rand() % 100 < density) {
+                grid[i][j].status = ALIVE;
+            }
+        }
+    }
+    return grid;
 }
