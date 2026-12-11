@@ -25,4 +25,7 @@ void freeGrid(Cell **grid);
 /* Retourne le nombre de cellules vivantes de la grille. */
 int countAliveCells(Cell **grid);
 
+/* Retourne 1 si les deux grilles sont identiques, 0 sinon. */
+int gridsAreEqual(Cell **a, Cell **b);
+
 #endif
