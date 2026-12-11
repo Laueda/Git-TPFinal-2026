@@ -9,6 +9,7 @@
 
 #include <stddef.h>
 #include "rules.h"
+#include "settings.h"
 
 int countNeighboursAlive(Cell **grid, int row, int col)
 {
@@ -22,8 +23,15 @@ int countNeighboursAlive(Cell **grid, int row, int col)
      */
     for (int i = row - 1; i <= row + 1; i++) {
         for (int j = col - 1; j <= col + 1; j++) {
-            if (i >= 0 && j >= 0 && i < GRID_SIZE && j < GRID_SIZE) {
-                if (grid[i][j].status == ALIVE) {
+            int r = i;
+            int c = j;
+
+            if (getSettings()->toroidal) {
+                r = (i + GRID_SIZE) % GRID_SIZE;
+                c = (j + GRID_SIZE) % GRID_SIZE;
+            }
+            if (r >= 0 && c >= 0 && r < GRID_SIZE && c < GRID_SIZE) {
+                if (grid[r][c].status == ALIVE) {
                     count++;
                 }
             }
