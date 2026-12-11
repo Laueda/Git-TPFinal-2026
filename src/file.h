@@ -4,5 +4,6 @@
 #include "grid.h"
 
 int saveGrid(Cell **grid, const char *path);
+Cell **loadGrid(const char *path);
 
 #endif
