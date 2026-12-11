@@ -1,7 +1,8 @@
 /*
  * Game of Life — programme principal
  */
-
+#include <string.h>
+#include "file.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -41,6 +42,61 @@ int main(void)
                 generation++;
                 printGrid(grid, generation);
                 break;
+
+                case 3: {
+    char name[100];
+    char path[150];
+
+    printf("Nom de la sauvegarde : ");
+
+    if (fgets(name, sizeof(name), stdin) == NULL) {
+        break;
+    }
+
+    name[strcspn(name, "\r\n")] = '\0';
+
+    if (name[0] == '\0' ||
+        strchr(name, '/') != NULL ||
+        strchr(name, '\\') != NULL) {
+        printf("Nom invalide.\n");
+        break;
+    }
+
+    snprintf(path, sizeof(path), "saves/%s.txt", name);
+
+    if (saveGrid(grid, path) == 0) {
+        printf("Grille sauvegardée.\n");
+    } else {
+        printf("Erreur de sauvegarde.\n");
+    }
+
+    break;
+}
+
+case 4: {
+    char path[256];
+
+    printf("Chemin du fichier : ");
+
+    if (fgets(path, sizeof(path), stdin) == NULL) {
+        break;
+    }
+
+    path[strcspn(path, "\r\n")] = '\0';
+
+    Cell **loaded = loadGrid(path);
+
+    if (loaded == NULL) {
+        printf("Fichier invalide ou introuvable.\n");
+    } else {
+        freeGrid(grid);
+        grid = loaded;
+        generation = 0;
+        printGrid(grid, generation);
+    }
+
+    break;
+}
             default:
                 printf("Option inconnue.\n");
                 break;
