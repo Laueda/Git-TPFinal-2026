@@ -41,6 +41,52 @@ int main(void)
                 generation++;
                 printGrid(grid, generation);
                 break;
+            case 2: {
+                int n;
+                do {
+                    n = askInt("Nombre de générations (1 à 1000) : ");
+                    if (feof(stdin)) {
+                        option = 0;
+                        break;
+                    }
+                    if (n < 1 || n > 1000) {
+                        printf("Le nombre doit être compris entre 1 et 1000.\n");
+                    }
+                } while (n < 1 || n > 1000);
+                if (option == 0) {
+                    break;
+                }
+
+                for (int k = 0; k < n; k++) {
+                    Cell **previous = copyGrid(grid);
+                    if (previous == NULL) {
+                        fprintf(stderr, "Erreur : mémoire insuffisante.\n");
+                        option = 0;
+                        break;
+                    }
+                    if (nextGeneration(grid) != 0) {
+                        fprintf(stderr, "Erreur : mémoire insuffisante.\n");
+                        freeGrid(previous);
+                        option = 0;
+                        break;
+                    }
+                    int stable = gridsAreEqual(previous, grid);
+                    freeGrid(previous);
+
+                    generation++;
+                    printGrid(grid, generation);
+
+                    if (countAliveCells(grid) == 0) {
+                        printf("Population éteinte à la génération %d.\n", generation);
+                        break;
+                    }
+                    if (stable) {
+                        printf("Population stable depuis la génération %d.\n", generation - 1);
+                        break;
+                    }
+                }
+                break;
+            }
             default:
                 printf("Option inconnue.\n");
                 break;
