@@ -8,6 +8,7 @@
 #include "grid.h"
 #include "rules.h"
 #include "display.h"
+#include "settings.h"
 
 int main(void)
 {
@@ -41,6 +42,33 @@ int main(void)
                 generation++;
                 printGrid(grid, generation);
                 break;
+            case 5: {
+                int settingsOption = -1;
+
+                while (settingsOption != 0) {
+                    printSettingsMenu();
+                    settingsOption = askInt("Votre choix : ");
+
+                    switch (settingsOption) {
+                        case 0:
+                            break;
+                        case 1:
+                            changeSymbols();
+                            printGrid(grid, generation);
+                            break;
+                        case 2:
+                            printf("Pas encore disponible.\n");
+                            break;
+                        case 3:
+                            toggleToroidal();
+                            break;
+                        default:
+                            printf("Option inconnue.\n");
+                            break;
+                    }
+                }
+                break;
+            }
             default:
                 printf("Option inconnue.\n");
                 break;

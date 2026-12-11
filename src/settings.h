@@ -9,5 +9,8 @@ typedef struct Settings {
 } Settings;
 
 Settings *getSettings(void);
+void printSettingsMenu(void);
+void changeSymbols(void);
+void toggleToroidal(void);
 
 #endif
