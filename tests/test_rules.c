@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "../src/grid.h"
 #include "../src/rules.h"
+#include "../src/settings.h"
 
 static int failures = 0;
 
@@ -68,11 +69,29 @@ static void testBlinker(void)
     freeGrid(grid);
 }
 
+static void testToroidalNeighbours(void)
+{
+    printf("countNeighboursAlive (bords toriques)\n");
+    Cell **grid = createEmptyGrid();
+    grid[GRID_SIZE - 1][GRID_SIZE - 1].status = ALIVE;
+    grid[0][GRID_SIZE - 1].status = ALIVE;
+
+    getSettings()->toroidal = 0;
+    CHECK(countNeighboursAlive(grid, 0, 0) == 0, "sans bords toriques, le coin ne voit pas l'autre côté");
+
+    getSettings()->toroidal = 1;
+    CHECK(countNeighboursAlive(grid, 0, 0) == 2, "avec bords toriques, le coin voit l'autre côté");
+
+    getSettings()->toroidal = 0;
+    freeGrid(grid);
+}
+
 int main(void)
 {
     testNextState();
     testCountNeighbours();
     testBlinker();
+    testToroidalNeighbours();
 
     if (failures > 0) {
         printf("\n%d test(s) en échec\n", failures);
