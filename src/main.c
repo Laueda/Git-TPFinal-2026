@@ -45,10 +45,17 @@ int main(void)
                 int n;
                 do {
                     n = askInt("Nombre de générations (1 à 1000) : ");
+                    if (feof(stdin)) {
+                        option = 0;
+                        break;
+                    }
                     if (n < 1 || n > 1000) {
                         printf("Le nombre doit être compris entre 1 et 1000.\n");
                     }
                 } while (n < 1 || n > 1000);
+                if (option == 0) {
+                    break;
+                }
 
                 for (int k = 0; k < n; k++) {
                     Cell **previous = copyGrid(grid);
